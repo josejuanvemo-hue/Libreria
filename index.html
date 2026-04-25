@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Círculo y Creación Literaria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Cinzel:wght@400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --crema:     #F5F0E8;
+    --crema-osc: #EDE5D0;
+    --tinta:     #1A1208;
+    --sepia:     #6B4E2A;
+    --dorado:    #B8892A;
+    --dorado-cl: #D4A84B;
+    --rojo:      #7A1F1F;
+    --marfil:    #FAF7F2;
+    --sombra:    rgba(26,18,8,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--crema);
+    color: var(--tinta);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── TEXTURA DE FONDO ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  main, header, nav, footer, section { position: relative; z-index: 1; }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--tinta);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 72px;
+    border-bottom: 1px solid var(--dorado);
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--dorado-cl);
+    letter-spacing: 0.08em;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  .logo span {
+    display: block;
+    font-size: 0.6rem;
+    color: var(--crema-osc);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    color: var(--crema-osc);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 400;
+    transition: color 0.2s;
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--dorado-cl); border-bottom-color: var(--dorado); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 88vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(184,137,42,0.08) 0%, transparent 70%),
+      linear-gradient(180deg, var(--tinta) 0%, #2a1e0e 100%);
+  }
+
+  .hero-ornament {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--dorado);
+    opacity: 0.15;
+    line-height: 1;
+    position: absolute;
+    top: 2rem; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    font-weight: 300;
+  }
+
+  .hero > * { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 300;
+    color: var(--marfil);
+    line-height: 1.1;
+    margin-bottom: 0.3em;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--dorado-cl);
+  }
+
+  .hero-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: var(--crema-osc);
+    font-weight: 300;
+    font-style: italic;
+    margin-bottom: 3rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-divider {
+    width: 120px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--dorado), transparent);
+    margin: 0 auto 3rem;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    animation: fadeUp 0.8s 0.55s ease both;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.8rem 2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+    font-weight: 400;
+  }
+  .btn-primary {
+    background: var(--dorado);
+    color: var(--tinta);
+  }
+  .btn-primary:hover { background: var(--dorado-cl); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,137,42,0.3); }
+  .btn-outline {
+    background: transparent;
+    color: var(--crema);
+    border: 1px solid rgba(245,240,232,0.3);
+  }
+  .btn-outline:hover { border-color: var(--dorado); color: var(--dorado-cl); transform: translateY(-2px); }
+
+  /* ── SECCIONES GENERALES ── */
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    color: var(--tinta);
+    line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--sepia); }
+
+  .section-line {
+    width: 60px; height: 1px;
+    background: var(--dorado);
+    margin: 1.5rem auto 0;
+  }
+
+  /* ── FILTROS ── */
+  .filtros {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 3rem;
+  }
+  .filtro-btn {
+    padding: 0.4rem 1.2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid var(--crema-osc);
+    background: transparent;
+    color: var(--sepia);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .filtro-btn:hover, .filtro-btn.activo {
+    background: var(--tinta);
+    color: var(--dorado-cl);
+    border-color: var(--tinta);
+  }
+
+  /* ── GRID DE LIBROS ── */
+  .libros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .libro-card {
+    background: var(--marfil);
+    border: 1px solid var(--crema-osc);
+    transition: all 0.3s;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+  .libro-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px var(--sombra);
+    border-color: var(--dorado);
+  }
+
+  .libro-portada {
+    aspect-ratio: 2/3;
+    overflow: hidden;
+    background: var(--crema-osc);
+    position: relative;
+  }
+  .libro-portada img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+  }
+  .libro-card:hover .libro-portada img { transform: scale(1.04); }
+
+  .libro-agotado-badge {
+    position: absolute; top: 0; right: 0;
+    background: var(--rojo);
+    color: white;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.6rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .libro-info {
+    padding: 1rem;
+  }
+  .libro-genero {
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-bottom: 0.3rem;
+    font-weight: 400;
+  }
+  .libro-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--tinta);
+    margin-bottom: 0.2rem;
+    line-height: 1.3;
+  }
+  .libro-autor {
+    font-size: 0.78rem;
+    color: var(--sepia);
+    margin-bottom: 0.8rem;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .libro-precio {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--tinta);
+    margin-bottom: 0.8rem;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .btn-whatsapp {
+    width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.6rem;
+    background: var(--tinta);
+    color: var(--dorado-cl);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 400;
+  }
+  .btn-whatsapp:hover { background: var(--dorado); color: var(--tinta); }
+  .btn-whatsapp.agotado { background: var(--crema-osc); color: #999; cursor: not-allowed; pointer-events: none; }
+
+  /* ── EVENTOS ── */
+  .eventos-separador {
+    background: var(--tinta);
+    padding: 6rem 2rem;
+  }
+
+  .eventos-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .evento-card {
+    border: 1px solid rgba(184,137,42,0.3);
+    padding: 1.8rem;
+    position: relative;
+    transition: all 0.3s;
+    background: rgba(255,255,255,0.03);
+  }
+  .evento-card:hover {
+    border-color: var(--dorado);
+    background: rgba(184,137,42,0.06);
+    transform: translateY(-3px);
+  }
+
+  .evento-tipo {
+    display: inline-block;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    border: 1px solid var(--dorado);
+    padding: 0.2rem 0.6rem;
+    margin-bottom: 1rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .evento-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: var(--marfil);
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .evento-meta {
+    font-size: 0.75rem;
+    color: var(--dorado-cl);
+    margin-bottom: 0.8rem;
+    display: flex; flex-direction: column; gap: 0.2rem;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+  }
+
+  .evento-desc {
+    font-size: 0.85rem;
+    color: rgba(245,240,232,0.7);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+  }
+
+  .evento-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(184,137,42,0.15);
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.5);
+    font-family: 'Jost', sans-serif;
+  }
+
+  .btn-evento-wa {
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dorado-cl);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+  .btn-evento-wa:hover { border-bottom-color: var(--dorado-cl); }
+
+  /* ── REDES SOCIALES ── */
+  .redes {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: var(--crema-osc);
+  }
+  .redes-links {
+    display: flex; gap: 1.5rem; justify-content: center;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .red-link {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 0.8rem 1.8rem;
+    border: 1px solid var(--sepia);
+    color: var(--tinta);
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+    transition: all 0.25s;
+  }
+  .red-link:hover { background: var(--tinta); color: var(--dorado-cl); border-color: var(--tinta); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--tinta);
+    color: rgba(245,240,232,0.5);
+    text-align: center;
+    padding: 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    border-top: 1px solid rgba(184,137,42,0.2);
+  }
+  footer strong {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--dorado-cl);
+    font-size: 0.9rem;
+    font-weight: 400;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0; z-index: 999;
+    background: rgba(26,18,8,0.85);
+    backdrop-filter: blur(4px);
+    align-items: center; justify-content: center;
+    padding: 2rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--marfil);
+    max-width: 540px; width: 100%;
+    padding: 2.5rem;
+    position: relative;
+    animation: fadeUp 0.3s ease both;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-close {
+    position: absolute; top: 1rem; right: 1rem;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.2rem; color: var(--sepia);
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: var(--tinta); }
+
+  .modal-portada {
+    float: left;
+    width: 120px;
+    margin-right: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .modal-portada img { width: 100%; display: block; box-shadow: 4px 4px 16px var(--sombra); }
+
+  .modal-genero { font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dorado); margin-bottom: 0.4rem; }
+  .modal-titulo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 500; color: var(--tinta); margin-bottom: 0.2rem; line-height: 1.2; }
+  .modal-autor { font-family: 'Cormorant Garamond', serif; font-style: italic; color: var(--sepia); margin-bottom: 1rem; }
+  .modal-desc { font-family: 'Cormorant Garamond', serif; font-size: 1rem; line-height: 1.7; color: var(--tinta); margin-bottom: 1.5rem; clear: both; }
+  .modal-precio { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; color: var(--tinta); margin-bottom: 1.2rem; font-weight: 500; }
+
+  /* ── ANIMACIONES ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { gap: 1rem; }
+    nav a { font-size: 0.68rem; letter-spacing: 0.08em; }
+    .hero h1 { font-size: 2.4rem; }
+    .libros-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .modal-portada { float: none; width: 80px; margin: 0 auto 1rem; display: block; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── SCRIPT DE DATOS ── -->
+<script src="catalogo.js"></script>
+
+<!-- ── HEADER ── -->
+<header>
+  <a href="#inicio" class="logo">
+    Círculo y Creación
+    <span>Librería · Talleres · Literatura</span>
+  </a>
+  <nav>
+    <a href="#libros">Libros</a>
+    <a href="#eventos">Eventos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero" id="inicio">
+  <div class="hero-ornament">❧</div>
+  <p class="hero-eyebrow">Librería · Círculo Literario · Hermosillo</p>
+  <h1>Círculo y<br><em>Creación</em> Literaria</h1>
+  <p class="hero-sub" id="hero-slogan">Un espacio para leer, crear y encontrarse</p>
+  <div class="hero-divider"></div>
+  <div class="hero-ctas">
+    <a href="#libros" class="btn btn-primary">Ver catálogo</a>
+    <a href="#eventos" class="btn btn-outline">Próximos eventos</a>
+  </div>
+</section>
+
+<!-- ── LIBROS ── -->
+<section id="libros">
+  <div class="section">
+    <div class="section-header">
+      <span class="section-eyebrow">Nuestro acervo</span>
+      <h2 class="section-title">Libros <em>disponibles</em></h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="filtros" id="filtros-container">
+      <button class="filtro-btn activo" onclick="filtrar('todos')">Todos</button>
+    </div>
+
+    <div class="libros-grid" id="libros-grid"></div>
+  </div>
+</section>
+
+<!-- ── EVENTOS ── -->
+<section id="eventos" class="eventos-separador">
+  <div style="max-width:1200px; margin:0 auto; margin-bottom:3.5rem; text-align:center;">
+    <span class="section-eyebrow" style="color:var(--dorado)">Agenda</span>
+    <h2 class="section-title" style="color:var(--marfil)">Talleres, cursos <em style="color:var(--dorado-cl)">y más</em></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="eventos-grid" id="eventos-grid"></div>
+</section>
+
+<!-- ── REDES ── -->
+<section id="contacto" class="redes">
+  <span class="section-eyebrow">Encuéntranos</span>
+  <h2 class="section-title">Síguenos en <em>redes</em></h2>
+  <div class="section-line"></div>
+  <div class="redes-links">
+    <a href="" id="link-facebook" target="_blank" rel="noopener" class="red-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      Facebook
+    </a>
+    <a href="" id="link-instagram" target="_blank" rel="noopener" class="red-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Instagram
+    </a>
+    <a href="" id="link-whatsapp-contacto" target="_blank" rel="noopener" class="red-link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.561 4.14 1.534 5.875L0 24l6.335-1.507A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.893 0-3.67-.497-5.218-1.362l-.374-.22-3.862.919.959-3.751-.245-.389A10 10 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+  <p style="margin-top:2rem; color:var(--sepia); font-size:0.85rem;" id="info-direccion"></p>
+  <p style="margin-top:0.3rem; color:var(--sepia); font-size:0.8rem; font-style:italic; font-family:'Cormorant Garamond',serif;" id="info-horario"></p>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <strong id="footer-nombre"></strong><br>
+  <span id="footer-dir"></span>
+</footer>
+
+<!-- ── MODAL ── -->
+<div class="modal-overlay" id="modal" onclick="cerrarModal(event)">
+  <div class="modal" id="modal-contenido">
+    <button class="modal-close" onclick="cerrarModalBtn()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- ── JAVASCRIPT ── -->
+<script>
+  // ── Render info ──
+  document.getElementById('hero-slogan').textContent = INFO.slogan;
+  document.getElementById('link-facebook').href = INFO.facebook;
+  document.getElementById('link-instagram').href = INFO.instagram;
+  document.getElementById('link-whatsapp-contacto').href = `https://wa.me/${INFO.whatsapp}?text=${encodeURIComponent('Hola, me gustaría obtener más información.')}`;
+  document.getElementById('info-direccion').textContent = INFO.direccion;
+  document.getElementById('info-horario').textContent = INFO.horario;
+  document.getElementById('footer-nombre').textContent = INFO.nombre;
+  document.getElementById('footer-dir').textContent = INFO.direccion;
+
+  // ── Filtros ──
+  const generos = [...new Set(LIBROS.map(l => l.genero))];
+  const filtrosEl = document.getElementById('filtros-container');
+  generos.forEach(g => {
+    const btn = document.createElement('button');
+    btn.className = 'filtro-btn';
+    btn.textContent = g;
+    btn.onclick = () => filtrar(g);
+    filtrosEl.appendChild(btn);
+  });
+
+  function filtrar(genero) {
+    document.querySelectorAll('.filtro-btn').forEach(b => {
+      b.classList.toggle('activo', b.textContent === genero || (genero === 'todos' && b.textContent === 'Todos'));
+    });
+    renderLibros(genero === 'todos' ? LIBROS : LIBROS.filter(l => l.genero === genero));
+  }
+
+  // ── Render libros ──
+  function renderLibros(lista) {
+    const grid = document.getElementById('libros-grid');
+    grid.innerHTML = lista.map((libro, i) => `
+      <div class="libro-card" style="animation: fadeUp 0.5s ${i * 0.06}s ease both" onclick="abrirModal(${LIBROS.indexOf(libro)})">
+        <div class="libro-portada">
+          <img src="${libro.portada}" alt="${libro.titulo}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22><rect fill=%22%23EDE5D0%22 width=%22200%22 height=%22300%22/><text x=%22100%22 y=%22150%22 text-anchor=%22middle%22 fill=%22%236B4E2A%22 font-size=%2214%22>${libro.titulo[0]}</text></svg>'">
+          ${!libro.disponible ? '<span class="libro-agotado-badge">Agotado</span>' : ''}
+        </div>
+        <div class="libro-info">
+          <p class="libro-genero">${libro.genero}</p>
+          <h3 class="libro-titulo">${libro.titulo}</h3>
+          <p class="libro-autor">${libro.autor}</p>
+          <p class="libro-precio">$${libro.precio} MXN</p>
+          <a href="${libro.disponible ? waLink(libro.titulo) : '#'}" target="_blank" class="btn-whatsapp ${!libro.disponible ? 'agotado' : ''}" onclick="event.stopPropagation()">
+            ${libro.disponible ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.561 4.14 1.534 5.875L0 24l6.335-1.507A11.935 11.935 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.893 0-3.67-.497-5.218-1.362l-.374-.22-3.862.919.959-3.751-.245-.389A10 10 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg> Pedir por WhatsApp` : 'Agotado — Avísame'}
+          </a>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderLibros(LIBROS);
+
+  // ── WhatsApp link ──
+  function waLink(titulo) {
+    return `https://wa.me/${INFO.whatsapp}?text=${encodeURIComponent(INFO.mensaje_whatsapp + '"' + titulo + '"')}`;
+  }
+
+  // ── Modal ──
+  function abrirModal(idx) {
+    const l = LIBROS[idx];
+    document.getElementById('modal-body').innerHTML = `
+      <div class="modal-portada"><img src="${l.portada}" alt="${l.titulo}"></div>
+      <p class="modal-genero">${l.genero}</p>
+      <h2 class="modal-titulo">${l.titulo}</h2>
+      <p class="modal-autor">${l.autor}</p>
+      <p class="modal-precio">$${l.precio} MXN · ${l.disponible ? '✓ Disponible' : '✗ Agotado'}</p>
+      <p class="modal-desc">${l.descripcion}</p>
+      ${l.disponible
+        ? `<a href="${waLink(l.titulo)}" target="_blank" class="btn btn-primary" style="text-decoration:none;">Pedir por WhatsApp</a>`
+        : `<span style="font-size:0.8rem;color:#999;letter-spacing:0.1em;text-transform:uppercase;">Actualmente agotado</span>`}
+    `;
+    document.getElementById('modal').classList.add('open');
+  }
+
+  function cerrarModal(e) {
+    if (e.target === document.getElementById('modal')) cerrarModalBtn();
+  }
+  function cerrarModalBtn() {
+    document.getElementById('modal').classList.remove('open');
+  }
+
+  // ── Render eventos ──
+  const tipoColor = { taller: '#B8892A', curso: '#7A1F1F', platica: '#3B5E3A', lectura: '#2A4A6B', otro: '#4A3A6B' };
+  document.getElementById('eventos-grid').innerHTML = EVENTOS.map((ev, i) => `
+    <div class="evento-card" style="animation: fadeUp 0.5s ${i * 0.1}s ease both">
+      <span class="evento-tipo" style="color:${tipoColor[ev.tipo] || tipoColor.otro}; border-color:${tipoColor[ev.tipo] || tipoColor.otro}">${ev.tipo}</span>
+      <h3 class="evento-titulo">${ev.titulo}</h3>
+      <div class="evento-meta">
+        <span>📅 ${ev.fecha}</span>
+        <span>🕐 ${ev.hora}</span>
+      </div>
+      <p class="evento-desc">${ev.descripcion}</p>
+      <div class="evento-footer">
+        <span>Cupo: ${ev.cupo} · ${ev.costo}</span>
+        <a href="https://wa.me/${INFO.whatsapp}?text=${encodeURIComponent('Hola, me interesa el evento: "' + ev.titulo + '"')}" target="_blank" class="btn-evento-wa">Informes →</a>
+      </div>
+    </div>
+  `).join('');
+</script>
+</body>
+</html>
